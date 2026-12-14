@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+<title>Философия: тесты 2021</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap">
+<style>
+/* Layout: one narrow reading column; the question is plain type on the page, only the answer choices are objects. */
+:root {
+  --bg: #edf0f4;
+  --surface: #ffffff;
+  --ink: #15202c;
+  --muted: #5a6877;
+  --line: #d3dae2;
+  --accent: #2748c9;
+  --accent-ink: #ffffff;
+  --good: #14734a;
+  --good-bg: #dff3e8;
+  --bad: #b3261e;
+  --bad-bg: #fbe4e2;
+  --display: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f141a; --surface: #19212b; --ink: #e7ecf1; --muted: #94a1af; --line: #2c3743;
+    --accent: #8ea5ff; --accent-ink: #0f141a;
+    --good: #62d49c; --good-bg: #153426; --bad: #ff8d83; --bad-bg: #3d1b19;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f141a; --surface: #19212b; --ink: #e7ecf1; --muted: #94a1af; --line: #2c3743;
+  --accent: #8ea5ff; --accent-ink: #0f141a;
+  --good: #62d49c; --good-bg: #153426; --bad: #ff8d83; --bad-bg: #3d1b19;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font: 16px/1.5 var(--body);
+  padding-block: 28px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 720px; margin: 0 auto; }
+.view { display: flex; flex-direction: column; gap: 24px; }
+h1, h2 { font-family: var(--display); margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+h1 { font-size: 2rem; font-weight: 800; line-height: 1.15; }
+h2 { font-size: 1.35rem; font-weight: 700; line-height: 1.3; }
+p { margin: 0; }
+.muted { color: var(--muted); }
+.small { font-size: 0.875rem; }
+.num { font-variant-numeric: tabular-nums; }
+
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.btn {
+  border: 1px solid var(--line); background: var(--surface); border-radius: 8px;
+  padding: 10px 18px; font-weight: 600;
+}
+.btn:hover:not(:disabled) { border-color: var(--accent); }
+.btn:disabled { opacity: 0.5; cursor: default; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn.quiet { background: transparent; border-color: transparent; color: var(--muted); padding-inline: 8px; }
+.btn.quiet:hover { color: var(--ink); border-color: transparent; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+/* start */
+.meter { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
+.meter > i { display: block; height: 100%; background: var(--accent); width: 0; transition: width 0.25s; }
+.setup { display: flex; flex-direction: column; gap: 18px; border-top: 1px solid var(--line); padding-top: 22px; }
+.field { display: flex; flex-direction: column; gap: 8px; }
+.label { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); padding: 3px; gap: 3px; align-self: flex-start; }
+.seg label { position: relative; }
+.seg input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.seg span { display: block; padding: 7px 14px; border-radius: 6px; font-weight: 500; }
+.seg input:checked + span { background: var(--accent); color: var(--accent-ink); }
+.seg input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.check { display: flex; gap: 10px; align-items: center; }
+.check input { width: 18px; height: 18px; accent-color: var(--accent); }
+#fromNo { width: 90px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+
+/* quiz */
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.qmeta { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.qblock { display: flex; flex-direction: column; gap: 8px; }
+.opts { display: flex; flex-direction: column; gap: 10px; }
+.opt {
+  display: flex; gap: 14px; align-items: flex-start; text-align: left; width: 100%;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 13px 14px;
+}
+.opt > b {
+  flex: none; width: 28px; height: 28px; border-radius: 6px; border: 1px solid var(--line);
+  display: grid; place-items: center; font: 700 0.85rem var(--display); color: var(--muted);
+}
+.opt > span { min-width: 0; overflow-wrap: anywhere; padding-top: 2px; }
+.opt:hover:not(:disabled) { border-color: var(--accent); }
+.opt:disabled { cursor: default; }
+.opt.right { background: var(--good-bg); border-color: var(--good); }
+.opt.right > b { background: var(--good); border-color: var(--good); color: var(--surface); }
+.opt.wrong { background: var(--bad-bg); border-color: var(--bad); }
+.opt.wrong > b { background: var(--bad); border-color: var(--bad); color: var(--surface); }
+.opt.dim { opacity: 0.6; }
+.after { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; min-height: 44px; }
+.verdict { font-weight: 600; }
+.verdict.ok { color: var(--good); }
+.verdict.no { color: var(--bad); }
+.hint { text-align: center; }
+@media (hover: none) { .hint { display: none; } }
+
+/* result */
+.score { font: 800 3.5rem/1 var(--display); letter-spacing: -0.03em; }
+.score small { font-size: 1.25rem; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+.list { display: flex; flex-direction: column; }
+.item { border-top: 1px solid var(--line); padding: 16px 0; display: flex; flex-direction: column; gap: 6px; }
+.item .q { font-weight: 600; }
+.ans { display: flex; gap: 8px; align-items: baseline; }
+.ans i { font-style: normal; flex: none; width: 1.2em; font-weight: 700; }
+.ans.good { color: var(--good); }
+.ans.bad { color: var(--bad); text-decoration: line-through; text-decoration-thickness: 1px; }
+.ans span { min-width: 0; overflow-wrap: anywhere; }
+
+/* bank */
+#search { width: 100%; padding: 11px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.item ol { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 2px; color: var(--muted); }
+.item ol li.good { color: var(--good); font-weight: 600; }
+.item ol li::before { content: "· "; }
+.item ol li.good::before { content: "✓ "; }
+
+@media (max-width: 480px) { h1 { font-size: 1.6rem; } h2 { font-size: 1.2rem; } .score { font-size: 2.8rem; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+
+<section class="view" id="v-start">
+  <div class="qblock">
+    <p class="qmeta">Экзаменационный банк · на английском</p>
+    <h1>Философия: тесты 2021</h1>
+    <p class="muted">190 вопросов с пятью вариантами. Ответ проверяется сразу, ошибки копятся в отдельный список на повторение.</p>
+  </div>
+
+  <div class="field">
+    <div class="row" style="justify-content:space-between">
+      <span class="num"><b id="okCount">0</b> из <span id="total">190</span> отвечено верно</span>
+      <span class="num muted" id="wrongCount">0 на повторении</span>
+    </div>
+    <div class="meter"><i id="okBar"></i></div>
+  </div>
+
+  <div class="setup">
+    <div class="field">
+      <span class="label" id="lblCount">Сколько вопросов</span>
+      <div class="seg" role="radiogroup" aria-labelledby="lblCount">
+        <label><input type="radio" name="count" id="count20" value="20"><span>20</span></label>
+        <label><input type="radio" name="count" id="count40" value="40"><span>40</span></label>
+        <label><input type="radio" name="count" id="count60" value="60"><span>60</span></label>
+        <label><input type="radio" name="count" id="countAll" value="all"><span>Все 190</span></label>
+      </div>
+    </div>
+    <div class="field">
+      <span class="label" id="lblOrder">Порядок</span>
+      <div class="row">
+        <div class="seg" role="radiogroup" aria-labelledby="lblOrder">
+          <label><input type="radio" name="order" id="orderRandom" value="random"><span>Случайно</span></label>
+          <label><input type="radio" name="order" id="orderSeq" value="seq"><span>Как в файле</span></label>
+        </div>
+        <label class="row" id="fromWrap" hidden>с вопроса № <input type="number" id="fromNo" min="1" max="190" value="1" inputmode="numeric"></label>
+      </div>
+    </div>
+    <label class="check"><input type="checkbox" id="shuffleOpts"> Перемешивать варианты ответа</label>
+  </div>
+
+  <div class="row">
+    <button class="btn primary" id="startBtn">Начать</button>
+    <button class="btn" id="wrongBtn">Повторить ошибки</button>
+    <button class="btn" id="bankBtn">Все вопросы с ответами</button>
+    <button class="btn quiet small" id="resetBtn">Сбросить прогресс</button>
+  </div>
+</section>
+
+<section class="view" id="v-quiz" hidden>
+  <div class="field">
+    <div class="top">
+      <span class="num"><b id="qPos">1</b> / <span id="qLen">20</span> <span class="muted">· верно <span id="qRight">0</span></span></span>
+      <button class="btn quiet small" id="quitBtn">Завершить</button>
+    </div>
+    <div class="meter"><i id="qBar"></i></div>
+  </div>
+  <div class="qblock">
+    <p class="qmeta num" id="qNo">№ 1 в банке</p>
+    <h2 id="qText"></h2>
+  </div>
+  <div class="opts" id="opts"></div>
+  <div class="after">
+    <span class="verdict" id="verdict" aria-live="polite"></span>
+    <button class="btn primary" id="nextBtn" hidden>Дальше</button>
+  </div>
+  <p class="muted small hint">Клавиши 1–5 выбирают ответ, Enter переходит дальше</p>
+</section>
+
+<section class="view" id="v-result" hidden>
+  <div class="qblock">
+    <p class="qmeta">Результат</p>
+    <p class="score num"><span id="rRight">0</span> <small>из <span id="rLen">0</span> · <span id="rPct">0</span>%</small></p>
+    <p class="muted" id="rNote"></p>
+  </div>
+  <div class="row">
+    <button class="btn primary" id="rWrongBtn">Разобрать ошибки</button>
+    <button class="btn" id="rAgainBtn">Новый тест</button>
+    <button class="btn" id="rHomeBtn">На главную</button>
+  </div>
+  <div class="list" id="rList"></div>
+</section>
+
+<section class="view" id="v-bank" hidden>
+  <div class="top">
+    <h2>Все вопросы с ответами</h2>
+    <button class="btn" id="bHomeBtn">Назад</button>
+  </div>
+  <input type="search" id="search" placeholder="Поиск по вопросу или ответу, например Kant" aria-label="Поиск по вопросам">
+  <p class="muted small num" id="bCount"></p>
+  <div class="list" id="bList"></div>
+</section>
+
+</div>
+
+<script>
+const DATA = [["System of norms, values and stereotypes in a cultural-historical epoch is ...:",["Doctrine","Outlook","Gilosoism","Materialism","Cognition"],1],["Scholasticism is...:",["Mystic ritual","Apologetic movement","Logic doctrine","European Medieval \"school philosophy\"","Epistemological study"],3],["“Summa Theologica” is a book of...",["St. Thomas Aquinas","St. Augustin","Abu Nasyr al-Farabi","Ibn Sina","Ibn Rushd"],0],["Philosophy is…",["One of the historical outlook types about the world, human and his place in the world","One of the historical outlook types about religious activity in the world","One of the historical outlook types about beauty in the world","One of the historical outlook types about Being in the world","One of the historical outlook types about right behavior, morality, justice in the world"],0],["Chinese thinker Mo Di was a founder of...:",["Induism","Mohism","Confucianism","Rig-Veda","Phenomenology"],1],["The founder of Deconstructivism:",["B.Russel.","I.Kant.","M. Heidegger.","J.-P. Sartre.","J. Derrida."],4],["What are the main factors of philosophy of existentialism:",["Camus, Freud, Florensky","Camus, Sartre, Kierkegaard","Sartre, Spengler, Schelling B.Russel.","I.Kant, Freud, Florensky","Russel, Popper, Adler"],1],["What ancient Greek philosopher believed that the main task was self-knowledge:",["Plato","Socrates","Aristotle","Thales","Plotinus"],1],["Which direction is the 20th century was engaged in philosophy of language?",["Phenomenology","Pragmatism","Hermeneutics","Analytical philosophy","Ontology"],3],["Who stood at the beginning of pragmatism?",["St.Aquinas.","Charles Sanders Peirce.","Ludwig Josef Johann Wittgenstein","Franz Brentano.","St. Albert."],1],["“Phenomenology of Spirit” was written by…",["St. Albert","G.Hegel","Socrates","J. Dewey","Protagoras"],1],["Translation of word “axiology”:",["Study of values.","Cosmo centrism.","Love Theo","Pantheism","Love Humanity."],0],["A priori and A posteriori are important categories in philosophy of…",["E.Husserl","M.Heidegger","B.Spinoza D.Hume","D.Hume","I.Kant"],4],["“There are only two substances in the beginning of the world – thinking and extended substances” (dualism) is from philosophy of…",["E.Kant","D.Hume","R.Descartes","J.-P.Sartre","Protagoras"],2],["How can we describe Hume’s doctrine?",["Demonstrative reasoning.","Moral reasoning.","Agnosticism","A gift from the gods.","Common sense"],2],["Geocentric perspective Claudius Ptolemy …",["The sun is the center of the universe","God","The earth is the center of the universe","There is no rational ground for moral judgment","The universe does not exist"],2],["Who was the teacher of Aristotle?",["Protagoras","Descartes","Heraclitus","Plato","Thales"],3],["Aristotle was directly taught by…",["Protagoras","Descartes","Heraclitus","Plato","Thales"],3],["Theory of knowledge is called as…",["Cognition","Epistemology","Social philosophy","Feeling","Axiology"],1],["The object of philosophy is:",["Cognition process and the place of man in this world","World in whole and the place of man in this world.","Human being.","Truth, unconcealment.","Mind at whole"],1],["The main parts of philosophy:",["Ontology, epistemology, ethics, aesthetics","This world, methodology","History, methodology.","Geometry, algebra, analytics.","Economy, ecology"],0],["The meaning of the notion of EPISTEME in Greek philosophy:",["Process","Place","Knowledge","Being","Truth"],2],["The most popular representative of the Greek Hedonism was…",["Hegel","Democritus","Thales","Epicure","Confucius"],3],["Vedanta is an Indian school of …:",["Existentialism direction","Postmodern direction","Freidism direction","Orthodox direction","Heterodox direstion"],3],["Epistemology is:",["A study of love wisdom","A study of religion","A study of human knowledge","A study of art","A study of mathematics"],2],["Ethic is:",["A study of nature, origin and limits of human cognition","A study of wisdom","A study of morality","Branch of physics","World religion"],2],["Aesthetics is:",["A study of nature, origin and limits of human cognition","A philosophical study of principles, moral and human behavior","A study of beauty","One of the directions of Buddhism","Philosophy as a system"],2],["Who first introduce the word “philosophy”?",["Zeno Eley","Socrates","Pythagoras","Democritus","Parmenides"],2],["Thales postulated that the primary substance is:",["Water","Air","Ground","The heaven","Fire"],0],["Anaximander defined the primary substance as:",["Wind","Air","Ground.","Apeiron","Fire"],3],["Anaximenes considered the primary substance supposing:",["Number","Air","Ground","Apeiron","Fire"],1],["Who defined the beginning of the world (ARCHE) as fire:",["Parmenides","Xenon Eley","Heraclitus of Ephesus","Pythagoras","Democritus"],2],["Who is the author of this statement: “It’s impossible to enter the same river twice”?",["Parmenides","Democritus","Xenon Eley","Pythagoras","Heraclitus of Ephesus"],4],["Who said that: “Good and evil are the same oppositions” (Ancient Greek dialectic)?",["Heraclitus","Plato","Xenon Eley","Pythagoras","Socrates"],0],["Who is considered as the first thinker of Renaissance?",["D.Alighieri","N.Machiavelli","G.Galilei","L.Valla"],0],["Who is the founder of Eleatic school?",["Parmenides","Cicero","Thales","Pythagoras","Socrates"],0],["The author of famous paradoxes (apories) is…",["Parmenides","Cicero","Thales","Pythagoras","Zeno of Elea"],4],["Zeno of Elea developed paradoxes (apories) are about…",["Love","Absence of Motion","Kindness","Evil","God wisdom"],1],["Who is the author of “The Canon of Medicine”?",["Parmenides","Cicero","Thales","Ibn Sina","Ibn Rushd"],3],["Who is considered as the most famous Turkic philosopher in the medieval Arab-Muslim philosophy?",["Ibn Sina","Ibn Rushd","Al Farabi","Al Kindi","Al Ghazali"],2],["The first historical type of outlook that is considered as is a system of ancient legends.",["Philosophy","Science","Ethics","Mythology","Theology"],3],["Faith in the supernatural force(-s), which is based on a strong system of moral norms and the special organization of people, is…",["Religion","Ontology","Physics","Epicurianism","Substancialism"],0],["The Socratic main value was formulated as",["Virtue is religion","Virtue is arts","Virtue is knowledge","Virtue is war","Virtue is interests"],2],["The famous representative of patristic studies, author of the books “The City of God”, “Confessions”",["Thomas Aquinas","Boethius","M.Heidegger","A.Kamus","St.Augustin"],4],["Apologetics, Patristic and Scholasticism are the periods of…",["Renaissance philosophy","Medieval philosophy","German classical philosophy","Kazakh philosophy","Ancient philosophy"],1],["Eidos Urania is a concept of philosophy of...",["Aristotle","Pithagoras","Plato","Zeno of Eley","Thales"],2],["Who of the labeled philosophers is a Sufist?",["Al-Kindi","Al-Farabi","Ibn Sina","Al-Ghazali","Ulykbek"],3],["According to whom, “Freedom is conscious necessity”?",["Kant","Spinoza","Hegel","Shelling","Kierkegaard"],1],["The author of “Three Truths”:",["Kunanbayev","Altynsarin","Bekmakhanov","Seifullin","Kudaiberdiyev"],4],["The author of “Traces of Shamanism among the Kazakhs”:",["Kunanbayev","Altynsarin","Ualikhanov","Seifullin","Kudaiberdiyev"],2],["One of the outstanding French existentialist:",["David Hume","Georg Hegel","Albert Camus","Francis Bacon","Martin Heidegger"],2],["Division to Subjective spirit, Objective spirit, Absolute spirit comes from philosophy of…?",["Fichte","Hegel","Kant","Shelling","Marx"],1],["Division to Me, not-Me, synthesis of Me and not-Me comes from philosophy of…?",["Fichte","Hegel","Kant","Shelling","Marx"],0],["One of the main Nietzsche’s concept was called",["Will to life","Will to power","Good and Evil","The myth on religion","Being of human"],1],["The second Kant’s “Critique…” is…",["Critique of Pure Reason","Critique of Judgement","Critique of Practical Reason","Lectures on Ethics","Three Truths"],2],["Hegel’s outstanding work is…",["“Will to power”","“Critique of practical reason”","“Nihilism”","“Science of Logic”","“Being and time”"],3],["Georg Wilhelm Friedrich Hegel belongs to",["Philosophy of the Middle times","Philosophy of the New time","Nihilism of XVIII century","Conservatism of XVII century","German classical philosophy"],4],["Ancient eastern philosophy developed mainly in…",["India and China","India and Japan","Persia and China","Egypt and China","India and Korea"],0],["“Act only on that maxim through which you can at the same time will that become a universal law” is...",["the Hegel’s Categorical imperative","the Kant’s Categorical imperative","the Kant’s Hypothetical imperative","the Fichte’s Hypothetical imperative","the Hegel’s Hypothetical imperative"],1],["The Sanskrit word «veda» means…",["Mind, cognition","Knowledge, wisdom","Aesthetics, beauty","Power, authority","Perception, contemplation"],1],["In metaphysics, Kant claimed some cognitive situations that contain contradictory statements. Human reason, in its attempt to reach absolute truth, faces to them. Kant calls them as…",["Aesthetics and Beauty","God, freedom and immortality","Antinomies","Power and authority","Perception and contemplation"],2],["According to the Indian outlook, at the heart of cosmos there is an eternal substance…",["Aesthetics","Theology","Religion","Biology","Brahman"],4],["A posteriori means…",["After experience","Before experience","Before Antinomies","Before authority","After contemplation"],0],["A priori means",["After experience","Before experience","Before Antinomies","Before authority","After contemplation"],1],["Immanuel Kant was born in…",["1834","1804","1724","1859","1700"],2],["The first Kant’s greatest work in metaphysical area is…",["“Will to power”","“Critique of Judgement”","“The Phenomenology of Spirit”","“Critique of Pure Reason”","“Critique of Practical Reason”"],3],["The second Kant’s greatest critique is…",["“Will to power”","“Critique of practical reason”","“The Phenomenology of Spirit”","“The Critique of Pure Reason”","“Being and time”"],1],["The third Kant’s greatest critique is…",["“Will to power”","“Critique of practical reason”","“The Phenomenology of Spirit”","“The Critique of Pure Reason”","“The Critique of Judgment”"],4],["Immanuel Kant belongs to the",["Philosophy of the Middle times","Philosophy of the New time","Nihilism of XVIII century","Conservatism of XVII century","German classical philosophy"],4],["Leibniz’s main philosophical work.",["“Will to power”","“Monadology”","“Critique of practical reason”","“The Phenomenology of Spirit”","“The Critique of Pure Reason”"],1],["Descartes divides the world into a metaphysical dualism of two substances:",["Extended and thinking","Experience and thing","Antinomies and time","Authority and belief","Contemplation and comparison"],0],["The famous Descartes’s formula “Cogito, ergo sum” is translated from Latin as",["I think, therefore, I have truth","I think, therefore, I have power","I think, therefore, I have faith","I think, therefore, I am","I think, therefore, I have values"],3],["Universal law in Indian philosophy, which operates in the past, present and future, is called…",["Thinking","Experience","Analysis","Induction","Karma"],4],["Who is the author of “Discourse on Method”?",["Parmenides.","Descartes.","Bacon.","Anaxagoras.","Zeno of Elea."],1],["According to Plato, everything can be divided in:",["Thing and idea","Matter and form","Matter and idea","Idea and form","Thing and matter"],0],["The method that comes from common to local knowledge is…",["Blessedness","Deduction","Analysis","Induction","Kindness"],1],["Causa Sui, according to Spinoza, is",["Blessedness","Knowledge of random experience","Cause of itself","Logic","Kindness"],2],["In J.Locke’s philosophy tabula rasa is…",["Struggle","Knowledge of random experience","Reason","Logic","Pure table"],4],["The author of “Summa Theologica”",["Plato","Buddha","Camus","Thomas Aquinas","St.Augustin"],3],["Samsara is…",["A cycle of repeated reincarnation","Word","Happiness","War","Desire"],0],["Heliocentric system of the Universe was proposed by:",["Copernicus","Galileo","Bruno","Plato","Ptolemy"],0],["One of the main philosophic works of Baruch Spinoza:",["“Will to power”","“Critique of practical reason”","“The Phenomenology of Spirit”","“Critique of Pure Reason”","“Ethics”"],4],["The title of the Great Baconian social utopia is",["“Will to power”","“Critique of practical reason”","“The Phenomenology of Spirit”","“New Atlantis”","“Ethics”"],3],["The first Fr.Baconian idol of mind is",["Cave","Marketplace","Tribe","Theatre","Mind"],2],["The second Fr.Baconian idol of mind is",["Cave","Marketplace","Tribe","Theatre","Mind"],0],["The third Fr.Baconian idol of mind is",["Cave","Marketplace","Tribe","Theatre","Mind"],1],["The fourth Fr. Baconian idol of mind is",["Cave","Marketplace","Tribe","Theatre","Mind"],3],["The principal Baconian gnoseological work is",["“Either-or”","“Critique of practical reason”","“The Phenomenology of Spirit”","“Critique of Pure Reason”","“Novum Organum, New Instrument”"],4],["What Indian school was established by Prabhakara?",["Mimamsa","Taoism","Postmodernism","Moism","Deism"],0],["The most famous of the cynics is:",["Thales","Pythagoras","Diogenus","Plato","Protagoras"],2],["An important tradition borrowed by Al-Farabi from ancient philosophy is called:",["Mysticism","Peripatetism","Gilosoism","Materialism","Idealism"],1],["The doctrine about that knowledge is based on experience is:",["Empiricism","Rationalism","Agnosticism","Abstract general ideas","Complexity"],0],["E.Kant’s categorical imperative is about…",["There’s no place like home.","The world is round.","Moral problems.","Everybody everywhere is pretty much the same.","Physical problems."],2],["What schools in ancient India developed logic explanation of the world?",["Mimamsa","Nyaya","Sankhya","Buddhism","Vaiseshika"],1],["The famous representative of patristic studies, author of the books “The City of God”, “Confessions”:",["Thomas","Origen","St. Albert","St.Aquinas","St. Augustine."],4],["Who created Buddhism?",["Thales","Pythagoras","Democritus","Socrates","Gautama Siddhartha Shakyamuni"],4],["What school was created by Gautama Siddhartha Shakyamuni?",["Dialectic","Lyceum","Gymnasium","Pantheism","Buddhism"],4],["The translation of the word “philosophy”:",["Pantheism","Love wisdom.","Cosmo centrism.","Love Theo","Love Human"],1],["The word “Sophist” is translated from Greek as:",["Wise man","Warrior","Judge","Man","Thinker"],0],["The most prominent student of Plato’s Academy:",["Euclid","Pythagoras","Aristotle","Democritus","Protagoras"],2],["Plato founded the school of Philosophy called:",["Lyceum","Gymnasium","Academy","Agora","Dialectics of Athens."],2],["What writing did Confucius write?",["Tao Te Ching","Lun Yu, or Analects","I-Ching","Li-Ching","Shu-Ching"],1],["He was called «the first teacher»:",["Socrates","Aristotle","Plato","Diogenus","Heraclitus"],1],["The teacher of Alexander the Great was:",["Aristotle","Socrates","Plato","Heraclitus","Pythagoras"],0],["Mo Di created a school named as …",["Junta","Buddhism","Taoism","Democracy","Mohism"],4],["Laozi created a school that is:",["Tyranny","Jainism","Taoism","Democracy","Mohism"],2],["What beginning (Arche) did Heraclitus recognize?",["Logos","Virtue","Intelligence","Honor","Pleasure"],0],["What beginning did Pythagoras recognize?",["Numbers","Dialectical argument","Rational instruction","Learning from our mistakes","Breathing"],0],["Miletus school was named after:",["Name of the city.","Name of philosopher","Name of founder.","Name of the river.","Name of book."],0],["A teaching of Aristotle is called as…",["Academicism","Peripatetism","Buddhism","Atheism","Pantheism"],1],["«Emanation» means:",["The process of formation of things through confluence of matter and form.","Universe “flows” from the beyond a single principle and exists eternally.","Process of cognition by recollecting the soul.","Process of developing of inference.","Process of development of the world of natural phenomena."],1],["Who of them is mostly considered as an ethnographer?",["Al-Biruni.","Shokan Ualikhanov","Al-Khorezmi","Abai Kunanbayev","Ybyrai Altynsarin"],1],["Who of them is a representative of the Milesian school?",["Al-Biruni.","Al-Khorezmi","Anaximander","Heraclitus","Altynsarin"],2],["Parmenides and Zeno belong to…",["Milesian school.","Taoism.","Eley school.","Mimamsa.","Yoga."],2],["Under the Renaissance human was considered to be as",["Man is a political creature.","Man is a thinking being.","Man is a religious being.","Human is a creator, artist, enriched microcosm.","Man is a siner."],3],["He founded the Philosophy of politics in the epoch of formation of the early bourgeois relations…",["Mirandola","Machiavelli","Campanella","Cardinal Mazzarini","Cardinal Rischelier"],1],["Primordial substance of the nature according to Heraclitus is:",["Water","Air","Fire","Earth","Wood"],2],["Leucippus and Democritus are of the representatives of …",["Milesian school.","Taoism.","Atomist school.","Mimamsa.","Eley school."],2],["He was a student at the Sophists school first, and then became their opponent:",["Protagoras","Pythagoras","Heraclitus","Socrates","Diogenus"],3],["“I know that I know nothing” was proclaimed by…",["Thales","Pythagorus","Democritus","Seneka","Socrates"],4],["One of the main philosophical books of St. Thomas Aquinas is:",["Summa Theologica.","Summa of All Summas.","Summa in Defence of God.","Summa of Evidences.","Summa contra Devil."],0],["Which of the following subjects did Descartes most admire when he was a student?",["Mathematics","Philosophy","Poetry","Zoology","Chemistry"],0],["A thinker who formulated 5 proofs of existence of God:",["Augustine","Erasmus of Rotterdam.","Thomas Aquinas.","Machiavelli","Abelyar"],2],["Myth of the Cave was developed by:",["Augustine","Erasmus of Rotterdam","Plato","Makiavelli","Abelyar"],2],["What social group did Confucius compare with state?",["war","community","struggle","conflict","family"],4],["Which of these schools is from the heterodox direction of Ancient India?",["Mimamsa","Yoga","Sankhya","Buddhism","Vaiseshika"],3],["Which of these schools is from the heterodox direction of Ancient India?",["Mimamsa","Yoga","Sankhya","Vaiseshika","Jainism"],4],["Which of these schools is from the heterodox direction of Ancient India?",["Mimamsa","Yoga","Sankhya","Charvaka-Lokayata","Vaiseshika"],3],["Title of school based by Aristotle is…",["Academy","Legism","Pantheism","Deism","Lyceum"],4],["Theocentrism provides that in the center of the universe is…",["God","Something mystical","Poetics","Human","Science"],0],["Defining characteristic of the religious outlook is:",["Belief in art of superstitions","Belief in contemptuous attitude to science, the denial of their validity","Belief in wisdom","Belief in the supernatural, otherworldly forces, having the opportunity to influence the course of world events","Belief in denial of human freedom, the belief that all actions originally defined by God"],3],["One of the characteristics of the Renaissance is:",["Atheism","Theologism","Sociocentrism","Cosmocentrism","Anthropocentrism"],4],["Creationism is the idea that the world and mankind created by…",["God","Something mystical","Poetics","Human","Science"],0],["Searching human individuality is the peculiar feature of Philosophy of...",["Conventialism","Life","Renaissance","Rationalism","Conformism"],2],["Outstanding philosopher of the Renaissance blamed in heresy and burnt by Inquisition",["Leonardo da Vinci","Kusansky","L. Valla","Campanella","Giordano Bruno"],4],["Definition of outlook …",["system of views, evaluations, and emotions that characterize the relationship of man to the world and to himself","system of body of knowledge possessed by people","system of reflection of human consciousness of the social relations that objectively exist in society","system of adequate system of preferences of adult personality","system of historical forms of daily mind"],0],["The idea that destinies of the world and people are determined by God is…",["Freedom","Desire","Canon","Providentialism","Emotions"],3],["The main category in Taoism is…",["Freedom","Desire","Canon","Path","Emotions"],3],["One of the representatives of the stoics was…",["Epicurus","Seneca","Aristotle","Plato","Socrates"],1],["Primordial Being in Indian philosophy is termed as…",["Atma","Caste","Karma","Samsara","Brahma"],4],["An Arabic category of tawhid means…",["Humanism","Naturalism","Monotheism","Science","Polytheism"],2],["Who was considered to be the first philosopher of Greece, a founder of the Milesian school?",["Socrates","Aristotle","Cicero","Thales","Epicurus"],3],["Teachings of Aristotle called",["Peripatetism","Academicism","Buddhism","Atheism","Pantheism"],0],["Origenes Adamantius is a philosopher of…",["Patristics","Scholasticism","Epistemology","Apologetics","Aesthetics"],0],["The founder of social agreement (Leviathan) theory is…",["T. Hobbes","J. Locke","R. Descartes","D. Hume","F. Bacon"],0],["Belief in the supernatural, otherworldly forces, having the opportunity to influence the course of world events is…",["Science","Religion","Denial of human freedom","Art","Wisdom"],1],["Who were the classical philosophers in the Ancient Greek-Roman philosophy?",["Machiavelli, Socrates, Plato","Socrates, Plato, Aristotle","Nero Claudis, Mark Aurelius , Machiavelli","Aristotle, Machiavelli, Plato","Napoleon, Nero Claudis, Marx"],1],["Where did Socrates contribute his ideas?",["In the cloister, church and grave","In the streets, market place, and gymnasiums","In the house, forest, and sky","In the grave, university, and school","In the church, mosque, and synagogue"],1],["The author of «Divine comedy»",["Rene Descartes","Dante Alighieri","Erasmus of Rotterdam","Lorenzo Valla","Petrarch"],1],["Who offered psychoanalytic theory in human nature?",["Leonardo da Vinci","Nikolas of Cusa","Loranzo Valla","Tomaso Campanella","Sigmund Freud"],4],["The main postulate of empiricism",["Knowing the world causes doubts","Reason is the main source to know the world.","Intuition is the highest form of knowledge.","All knowledge is based on experience.","The source of knowledge is God's revelation."],3],["Under the Renaissance human was considered as:",["political being","reasonable being","product of the society possessing the soul","Creator, artist, rich microcosm.","Micro cosmos"],3],["Who developed a doctrine about four factors that hinder the veridical cognition of nature, which he calls idols, or “phantoms”?",["Francis Bacon","Martin Heidegger","Karl Marx","Plato","Albert Camus"],0],["Representative of the Early Modern Philosophy, who said \"I think, therefore I am\"",["Descartes","Locke","Bacon","Hume","Spinoza"],0],["Searching human individuality is a peculiar feature of human creature can be met in Philosophy of...",["Conventialism","Life","Renaissance","Rationalism","Conformism"],2],["“Thus Spoke Zarathustra” is a work of …",["R.Descartes","F.Nietzsche","Albert Camus","Karl Marx","Martin Heidegger"],1],["The author of “Emile: or, On Education”, “The New Eloise”, “Social Contract”",["Lao tzu","Jean-Jacques Rousseau.","Albert Camus","Karl Marx","Martin Heidegger"],1],["Branch of philosophy that studies historical knowledge and interpretation of historical process:",["Philosophy of history","Logics","Ontology","History of philosophy","Epistemology"],0],["Shokan Ualikhanov’s work is...",["“On Islam in the Steppe”","“Metaphysics”","“Abay’s Path”","“Book of Words”"],0],["The definition of public economic formation in materialism was first developed by...",["Engels","Stalin","Marx","Rousseau","Lenin"],2],["Who is the author of a doctrine “Foundations of the Science of Knowledge” (Wissenschaftslehre)?",["Engels","Machiavelli","Fichte","Rousseau","Lenin"],2],["Who is the author of the books “Either/or”, “Fear and Trembling”?",["Rousseau","Lenin","Kierkegaard","Marx","Sartre"],2],["Who indicated the difference between conscious and unconscious in human mind?",["Plato","Freud","Hume","Marx","Sartre"],1],["“Adam bol” is a principle cultivated by...",["S.Seifullin","M.Zhumabayev","B.Mailin","Y.Altynsarin","A.Kunanbayev"],4],["Heliocentric system of Universe was elaborated by...",["Galilei","Bruno","Ptolemy","Tesla","Copernicus"],4],["Aesthetical values are:",["Love, friendship","Beauty, art, harmony, style","Civil rights","Freedom of word and personality","Social justice"],1],["Miletus school’s representative Thales thought that the beginning of the world is...",["Moisture, water","Apeiron","Air","Logos","Fire"],0],["The most famous of the cynics is:",["Thales","Protagoras","Pythagoras","Diogenus of Sinopa","Plato."],3],["Primordial substance of the nature according to Heraclitus is:",["Water","Air.","Fire.","Wood.","Earth"],2],["Who is the Rationalist?",["D.Hume","G.Leibniz","Berkeley","R.Descartes","T.Hobbes"],3],["One of the representatives of the stoics was",["Epicurus","Socrates","Seneca","Aristotle","Plato."],2],["What was the central problem of the Greek school of Philosophy of the Pre-Socratic period:",["The origin of man.","Problem of life and death","Acquisition of happiness and serenity","Cosmos and its origin.","Soul of the things"],3],["One of the prominent rhetor in the Roman Empire was...",["Thales","Pythagoras","Democritus","Socrates","Cicero"],4],["How many thinkers does German classical philosophy contain?",["2","4","9","5","7"],3],["The word \"Sophist\" is translated from Greek as:",["Wise man","Warrior","Judge.","Man.","Thinker."],0],["The school founded by Plato was called:",["Liceum.","Gimnasium.","Academy","Agora.","Dialectics of Athens."],2],["In F.Nietzsche’s philosophy, human nature is divided into...",["Dionysian and Apollonian beginnings","Positive and negative beginnings","Human and animal beginnings","Black and white beginnings","Eastern and western beginnings"],0],["“God is dead” said...",["F.Nietzsche","Heraclitus","Plato","E.Kant","F.Hegel"],0],["Creationism is...",["Idea, in which God created everything","Idea, in which Evil created everything","Idea, in which Satan created everything","Idea, in which human himself created everything","Idea, in which nature itself created everything"],0],["Philosophy of the Middle Ages characterized as \"school philosophy\" was called:",["Mysticism","Apologetics","Scholastics","Patristics","Nominalists"],2],["The author of “The Treatise of the views of the citizens of a Virtuous City” is called “the second teacher”:",["Al-Biruni","Al-Khorezmi","Al-Gazali","Ibn Sina","Al-Farabi"],4],["What philosophy was divided into Westernizers and Slavophiles?",["Kazakh","German classical","Greek-Roman","French","Russian"],4],["What is the main idea of the philosophy of V.Solovyov?",["The idea of Sophia - Divine wisdom","The idea of non-resistance to evil by violence","The idea of a revolutionary renewal of society","The idea of Marxist philosophy","The idea of objective idealism"],0],["What did Socrates, Plato and Augustine have in common?",["They all believed in the idea of an immortal soul","They all wanted to create a new vision of the world","They all believed in the category mistake concept","They all wanted to create a philosophy school","They all wanted to be the prince"],0],["Which philosopher is best known for his statement cogito ergo sum?",["Rene Descartes","Jean-Paul Sartre","Berkeley","Socrates","Plato"],0],["The first Shaman of the ancient Kazakhs who traveled around the four corners of the world in search of immortality:",["Korkyt-ata","Tole bi","Bukhar-Zhirau","Kydyr-ata","Asan-kaygy"],0],["The most popular representative of the Greek Hedonism was…",["Plato","Zeno","Epicure","Thales","Protagoras"],2],["One of the outstanding French existentialist:",["Francis Bacon","Albert Camus","Georg Hegel","Martin Heidegger","David Hume"],1],["The author of the philosophical and didactic poem \"Kutatgu bilik\" or \"Blessed knowledge\":",["Al-Farabi","M.Kashgari","Y.Balasaguni","Sh.Kudaiberdiev","Asan-kaigy"],2],["One of the outstanding representative of Turkic Sufism:",["Al-Farabi","M.Kashgari","Y.Balasaguni","Yassaui","Sh.Kudaiberdiev"],3]];
+const KEY = 'philo-quiz-v1';
+const $ = id => document.getElementById(id);
+const LETTERS = 'ABCDE';
+
+let store = { wrong: [], ok: [], count: '20', order: 'random', shuffle: true };
+try {
+  const saved = JSON.parse(localStorage.getItem(KEY));
+  if (saved && Array.isArray(saved.wrong) && Array.isArray(saved.ok)) store = Object.assign(store, saved);
+} catch (e) {}
+const inBank = i => Number.isInteger(i) && i >= 0 && i < DATA.length;
+store.wrong = store.wrong.filter(inBank);
+store.ok = store.ok.filter(inBank);
+function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+
+function shuffle(a) {
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function el(tag, cls, text) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = text;
+  return n;
+}
+function show(name) {
+  for (const v of ['start', 'quiz', 'result', 'bank']) $('v-' + v).hidden = v !== name;
+  window.scrollTo(0, 0);
+}
+
+/* ---------- start ---------- */
+function renderStart() {
+  $('total').textContent = DATA.length;
+  $('okCount').textContent = store.ok.length;
+  $('okBar').style.width = (100 * store.ok.length / DATA.length) + '%';
+  $('wrongCount').textContent = store.wrong.length + ' на повторении';
+  $('wrongBtn').disabled = store.wrong.length === 0;
+  $('wrongBtn').textContent = store.wrong.length ? 'Повторить ошибки (' + store.wrong.length + ')' : 'Повторить ошибки';
+  const c = document.querySelector('input[name=count][value="' + store.count + '"]') || $('count20');
+  c.checked = true;
+  (store.order === 'seq' ? $('orderSeq') : $('orderRandom')).checked = true;
+  $('shuffleOpts').checked = !!store.shuffle;
+  $('fromWrap').hidden = store.order !== 'seq';
+}
+function readSetup() {
+  store.count = document.querySelector('input[name=count]:checked').value;
+  store.order = $('orderSeq').checked ? 'seq' : 'random';
+  store.shuffle = $('shuffleOpts').checked;
+  $('fromWrap').hidden = store.order !== 'seq';
+  save();
+}
+document.querySelectorAll('#v-start input').forEach(i => i.addEventListener('change', readSetup));
+
+function pickIds() {
+  const n = store.count === 'all' ? DATA.length : Number(store.count);
+  const all = DATA.map((_, i) => i);
+  if (store.order === 'seq') {
+    let from = parseInt($('fromNo').value, 10);
+    if (!(from >= 1)) from = 1;
+    if (from > DATA.length) from = DATA.length;
+    return all.slice(from - 1, from - 1 + n);
+  }
+  return shuffle(all).slice(0, n);
+}
+$('startBtn').onclick = () => begin(pickIds());
+$('wrongBtn').onclick = () => { if (store.wrong.length) begin(shuffle(store.wrong.slice())); };
+$('bankBtn').onclick = () => { show('bank'); renderBank(); $('search').focus(); };
+
+let resetArmed = 0;
+$('resetBtn').onclick = () => {
+  if (!resetArmed) {
+    $('resetBtn').textContent = 'Точно сбросить? Нажмите ещё раз';
+    resetArmed = setTimeout(() => { resetArmed = 0; $('resetBtn').textContent = 'Сбросить прогресс'; }, 4000);
+    return;
+  }
+  clearTimeout(resetArmed); resetArmed = 0;
+  store.wrong = []; store.ok = []; save();
+  $('resetBtn').textContent = 'Сбросить прогресс';
+  renderStart();
+};
+
+/* ---------- quiz ---------- */
+let S = null;
+function begin(ids) {
+  if (!ids.length) return;
+  S = { ids, pos: 0, right: 0, log: [], cur: null };
+  show('quiz');
+  renderQ();
+}
+function renderQ() {
+  const id = S.ids[S.pos];
+  const [q, opts, ans] = DATA[id];
+  const order = opts.map((_, i) => i);
+  if (store.shuffle) shuffle(order);
+  S.cur = { id, order, picked: null };
+  $('qPos').textContent = S.pos + 1;
+  $('qLen').textContent = S.ids.length;
+  $('qRight').textContent = S.right;
+  $('qBar').style.width = (100 * S.pos / S.ids.length) + '%';
+  $('qNo').textContent = '№ ' + (id + 1) + ' в банке';
+  $('qText').textContent = q;
+  const box = $('opts');
+  box.textContent = '';
+  order.forEach((oi, k) => {
+    const b = el('button', 'opt');
+    b.type = 'button';
+    b.append(el('b', '', LETTERS[k] || String(k + 1)), el('span', '', opts[oi]));
+    b.onclick = () => pick(k);
+    box.append(b);
+  });
+  $('verdict').textContent = '';
+  $('verdict').className = 'verdict';
+  $('nextBtn').hidden = true;
+  $('nextBtn').textContent = S.pos + 1 === S.ids.length ? 'К результату' : 'Дальше';
+}
+function pick(k) {
+  const cur = S.cur;
+  if (!cur || cur.picked !== null || k >= cur.order.length) return;
+  const ans = DATA[cur.id][2];
+  const chosen = cur.order[k];
+  const isRight = chosen === ans;
+  cur.picked = chosen;
+  S.log.push({ id: cur.id, picked: chosen });
+  [...$('opts').children].forEach((b, i) => {
+    b.disabled = true;
+    if (cur.order[i] === ans) b.classList.add('right');
+    else if (i === k) b.classList.add('wrong');
+    else b.classList.add('dim');
+  });
+  const drop = (arr, v) => { const j = arr.indexOf(v); if (j >= 0) arr.splice(j, 1); };
+  if (isRight) {
+    S.right++;
+    drop(store.wrong, cur.id);
+    if (!store.ok.includes(cur.id)) store.ok.push(cur.id);
+  } else {
+    drop(store.ok, cur.id);
+    if (!store.wrong.includes(cur.id)) store.wrong.push(cur.id);
+  }
+  save();
+  $('qRight').textContent = S.right;
+  $('qBar').style.width = (100 * (S.pos + 1) / S.ids.length) + '%';
+  $('verdict').textContent = isRight ? 'Верно' : 'Неверно. Правильный ответ выделен зелёным';
+  $('verdict').className = 'verdict ' + (isRight ? 'ok' : 'no');
+  $('nextBtn').hidden = false;
+  $('nextBtn').focus({ preventScroll: true });
+}
+function next() {
+  if (!S || S.cur.picked === null) return;
+  S.pos++;
+  if (S.pos >= S.ids.length) finish(); else renderQ();
+}
+$('nextBtn').onclick = next;
+$('quitBtn').onclick = () => { if (S && S.log.length) finish(); else goHome(); };
+document.addEventListener('keydown', e => {
+  if ($('v-quiz').hidden || !S || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key >= '1' && e.key <= '5') { pick(Number(e.key) - 1); e.preventDefault(); }
+  else if (e.key === 'Enter' && e.target.tagName !== 'BUTTON') next();
+});
+
+/* ---------- result ---------- */
+let lastWrong = [];
+function answerLine(cls, mark, text) {
+  const d = el('div', 'ans ' + cls);
+  d.append(el('i', '', mark), el('span', '', text));
+  return d;
+}
+function finish() {
+  const n = S.log.length;
+  const pct = n ? Math.round(100 * S.right / n) : 0;
+  $('rRight').textContent = S.right;
+  $('rLen').textContent = n;
+  $('rPct').textContent = pct;
+  const misses = S.log.filter(r => r.picked !== DATA[r.id][2]);
+  lastWrong = misses.map(r => r.id);
+  const skipped = S.ids.length - n;
+  $('rNote').textContent = (misses.length ? 'Ошибок: ' + misses.length + '. Они ниже и в списке на повторение.' : 'Без ошибок.')
+    + (skipped ? ' Пропущено вопросов: ' + skipped + '.' : '');
+  $('rWrongBtn').hidden = misses.length === 0;
+  const list = $('rList');
+  list.textContent = '';
+  for (const r of misses) {
+    const [q, opts, ans] = DATA[r.id];
+    const it = el('div', 'item');
+    it.append(el('div', 'q', q), answerLine('bad', '✗', opts[r.picked]), answerLine('good', '✓', opts[ans]));
+    list.append(it);
+  }
+  show('result');
+}
+function goHome() { S = null; renderStart(); show('start'); }
+$('rWrongBtn').onclick = () => begin(shuffle(lastWrong.slice()));
+$('rAgainBtn').onclick = () => begin(pickIds());
+$('rHomeBtn').onclick = goHome;
+
+/* ---------- bank ---------- */
+let bankBuilt = false;
+function renderBank() {
+  if (!bankBuilt) {
+    const list = $('bList');
+    DATA.forEach(([q, opts, ans], i) => {
+      const it = el('div', 'item');
+      it.dataset.text = (q + ' ' + opts.join(' ')).toLowerCase();
+      const ol = el('ol');
+      opts.forEach((o, k) => ol.append(el('li', k === ans ? 'good' : '', o)));
+      it.append(el('div', 'qmeta num', '№ ' + (i + 1)), el('div', 'q', q), ol);
+      list.append(it);
+    });
+    bankBuilt = true;
+  }
+  filterBank();
+}
+function filterBank() {
+  const term = $('search').value.trim().toLowerCase();
+  let shown = 0;
+  for (const it of $('bList').children) {
+    const hit = !term || it.dataset.text.includes(term);
+    it.hidden = !hit;
+    if (hit) shown++;
+  }
+  $('bCount').textContent = term ? 'Найдено: ' + shown + ' из ' + DATA.length : 'Всего вопросов: ' + DATA.length;
+}
+$('search').addEventListener('input', filterBank);
+$('bHomeBtn').onclick = goHome;
+
+renderStart();
+</script>
